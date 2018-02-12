@@ -54,7 +54,7 @@ class ScanDelegate(DefaultDelegate):
 scanner = Scanner().withDelegate(ScanDelegate())
 devices = scanner.scan(10.0)
 ```
-Run it using python interactive mode <br
+Run it using python interactive mode <br>
 `$ python -i scanExample.py ` <br>
 Objects `devices` contains all info. about scanned ble devices.<br><br>
 To find the name of a first device from scanned device objects 

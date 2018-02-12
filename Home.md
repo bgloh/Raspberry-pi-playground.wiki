@@ -12,6 +12,20 @@ To turn it on, put `ssh` file on boot directory.
         * useful pip commands : install, uninstall, list, show, freeze
      * virtualenv - a tool to isolate application specific dependencies from a shared Python installation.
 
-* Communication
-  * Bluetooth  bluetooth
+### Communication
+  #### [__blupy__](https://github.com/IanHarvey/bluepy)- Python interface to Bluetooth LE on Linux 
+[documentation-bluepy](http://ianharvey.github.io/bluepy-doc/)<br>
+Installation from the source and buil locally
 
+```bash  
+    $ git clone https://github.com/IanHarvey/bluepy.git 
+    $ cd bluepy 
+    $ python setup.py build 
+    $ sudo python setup.py install
+ ```
+Command-line tools from _BlueZ_ is good for debugging.<br>
+There are instructions for building _BlueZ_ on the Raspberry Pi at [RPi Bluetooth LE](http://www.elinux.org/RPi_Bluetooth_LE).<br>
+aa
+     
+
+     

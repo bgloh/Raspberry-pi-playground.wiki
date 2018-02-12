@@ -13,6 +13,5 @@ To turn it on, put `ssh` file on boot directory.
      * virtualenv - a tool to isolate application specific dependencies from a shared Python installation.
 
 * Communication
-  * Bluetooth
-bluetooth
+  * Bluetooth  bluetooth
 

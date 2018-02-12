@@ -12,3 +12,7 @@ To turn it on, put `ssh` file on boot directory.
         * useful pip commands : install, uninstall, list, show, freeze
      * virtualenv - a tool to isolate application specific dependencies from a shared Python installation.
 
+* Communication
+  * Bluetooth
+bluetooth
+

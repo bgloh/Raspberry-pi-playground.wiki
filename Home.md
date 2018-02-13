@@ -28,7 +28,8 @@ There are instructions for building _BlueZ_ on the Raspberry Pi at [RPi Bluetoot
 
 #### bluez mini tutorial
 To scan ble devices <br>
-`$ sudo hcitool lescan` <br>
+`sudo hciconfig hci0 up`<br>
+`sudo hcitool lescan` <br>
 Connect with _gatt_ <br>
 `gatttool -I -b MAC-address` <br>
 Mac-address is something like `BC:6A:29:AC:48:40` <br>

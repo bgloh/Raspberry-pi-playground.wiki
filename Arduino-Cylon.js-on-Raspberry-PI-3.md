@@ -30,3 +30,7 @@ var robot = Cylon.robot({
 // connect to the Arduino and start working 
 robot.start();
 ```
+
+<br>
+
+**`cycle-ble` is not working on Raspberry pi3**

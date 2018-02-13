@@ -27,7 +27,7 @@ Command-line tools from _BlueZ_ is good for debugging.<br>
 There are instructions for building _BlueZ_ on the Raspberry Pi at [RPi Bluetooth LE](http://www.elinux.org/RPi_Bluetooth_LE).<br>
 
 #### bluez mini tutorial
-To scan ble devices <br>
+To scan ble devices, **first make sure bluetooth is turned on** <br>
 `sudo hciconfig hci0 up`<br>
 `sudo hcitool lescan` <br>
 Connect with _gatt_ <br>

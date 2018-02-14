@@ -78,6 +78,7 @@ To find the MAC address of a second device from scanned device objects  <br>
 ```
 
 * #### connect example
+python code : [connectExample.py](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/connectExample.py)
 
 ```python
 from bluepy.btle import UUID, Peripheral

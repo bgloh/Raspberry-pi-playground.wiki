@@ -78,7 +78,9 @@ To find the MAC address of a second device from scanned device objects  <br>
 ```
 
 * #### connect example
-python code : [connectExample.py](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/connectExample.py)
+python code : [connectExample.py](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/connectExample.py) <br>
+
+To run `sudo python connectExample.py`
 
 ```python
 from bluepy.btle import UUID, Peripheral
@@ -138,7 +140,9 @@ device.disconnect()
 ```
 
 * #### notification example 
-python code : [notificationExample.py](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/notificationExample.py)
+python code : [notificationExample.py](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/notificationExample.py) <br>
+
+To run `sudo python notificationExample.py`
 
 ```python
 # notification example for accelerometer of cc2540 sensortag

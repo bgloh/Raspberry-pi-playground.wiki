@@ -138,6 +138,7 @@ device.disconnect()
 ```
 
 * #### notification example 
+python code : [notificationExample.py](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/notificationExample.py)
 
 ```python
 # notification example for accelerometer of cc2540 sensortag

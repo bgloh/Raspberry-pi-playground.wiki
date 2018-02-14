@@ -39,7 +39,7 @@ Type `exit` to get out of bluez command line mode <br>
 * #### scan example
 To scan ble devices <br>
 `$ sudo blescan` <br> 
-python code : scanExample.py <br>
+python code : [scanExample.py](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/scanExample.py) <br>
 
 ```python
 from bluepy.btle import Scanner, DefaultDelegate

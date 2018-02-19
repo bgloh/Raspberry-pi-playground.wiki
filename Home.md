@@ -237,7 +237,7 @@ notificationOff = struct.pack('<bb', 0x00, 0x00)
 notifyDescriptor = svc.getDescriptors(forUUID=0x2902)[0]
 notifyDescriptor.write(notificationOn)
 ```
-If notafication is sucessful and subscribed data is updated, the new data is available in callback class named **"mDelegate()"**. `data` variable holds new update data and `cHandle` has integer identification number for updated data field. Integer id. no. for `accelerometer data` is `48`.  
+If notafication is sucessful and subscribed data is updated, the new data is available in callback class named **"mDelegate()"**. `data` variable holds new update data and `cHandle` has integer identification number for updated data field. Integer id. no. for `accelerometer data` is `48`. For more info. on `sensortag cc2540` uuid and handles, refer to **[SensorTag-Gatt-Serve doc](https://github.com/bgloh/Raspberry-pi-playground/blob/master/BLE_SensorTag_GATT_Server.pdf)**.  
 
 ```Python
 class mDelegate(DefaultDelegate):
@@ -255,4 +255,301 @@ class mDelegate(DefaultDelegate):
         # convert C-type into python value : 'bbb' => singed char
         accRawData = struct.unpack('bbb',data)
         print(accRawData)
+```
+##### [bluepy ble class implementation](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/sensorClassExample.py)
+
+```Python
+from bluepy.btle import UUID, Peripheral
+import time
+import struct
+# encoding TI uuid
+def _TI_UUID(val):
+    return UUID("%08X-0451-4000-b000-000000000000" % (0xF0000000+val))
+
+class sensorBase:
+    #sensor on-off
+    sensorOn  = struct.pack("B", 0x01)
+    sensorOff = struct.pack("B", 0x00)
+
+    # intialize
+    def __init__(self,periph,svcUUID,confUUID,dataUUID):
+        self.periph = periph
+        self.svcUUID = _TI_UUID(svcUUID)
+        self.confUUID = _TI_UUID(confUUID)
+        self.dataUUID = _TI_UUID(dataUUID)
+        self.service = None
+        self.confChar = None
+        self.dataChar = None
+
+    def enable(self):
+        self.service = self.periph.getServiceByUUID(self.svcUUID)
+        self.confChar = self.service.getCharacteristics(self.confUUID)[0]
+        self.dataChar = self.service.getCharacteristics(self.dataUUID)[0]
+        self.enabled = self.confChar.write(self.sensorOn)
+    def read(self):
+        return self.dataChar.read()
+    def readSetting(self):
+        return self.confChar.read()
+    def disconnect(self):
+        self.periph.disconnect()
+
+sensorTagMACaddress = "BC:6A:29:AC:48:40"
+
+#Accelerometer sensor ble info of cc2540
+accSvcUUID  = 0xAA10 # accelerometor service uuid
+accDataUUID = 0xAA11 # accelerometor data uuid
+accConfUUID = 0xAA12 # accelerometer configuration uuid
+
+# connect sensorTag
+p = Peripheral(sensorTagMACaddress)
+# instantiation of accelerometer object
+accel = sensorBase(p,accSvcUUID,accConfUUID,accDataUUID)
+# enable acceleromter
+accel.enable()
+# wait until sensor is ready
+time.sleep(2.0)
+# read data
+rawData=struct.unpack('bbb',accel.read())
+print(rawData)
+#disconnect
+accel.disconnect()
+```
+##### [multi-sensors class implementation](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/sensorClassMultiSensorExample.py)
+
+```Python
+from bluepy.btle import UUID, Peripheral
+import time
+import struct
+# encoding TI uuid
+def _TI_UUID(val):
+    return UUID("%08X-0451-4000-b000-000000000000" % (0xF0000000+val))
+
+class sensorBase:
+    #sensor on-off
+    sensorOn  = struct.pack("B", 0x01)
+    sensorOff = struct.pack("B", 0x00)
+
+    # intialize
+    def __init__(self,periph,svcUUID,confUUID,dataUUID):
+        self.periph = periph
+        self.svcUUID = _TI_UUID(svcUUID)
+        self.confUUID = _TI_UUID(confUUID)
+        self.dataUUID = _TI_UUID(dataUUID)
+        self.service = None
+        self.confChar = None
+        self.dataChar = None
+
+    def enable(self):
+        self.service = self.periph.getServiceByUUID(self.svcUUID)
+        self.confChar = self.service.getCharacteristics(self.confUUID)[0]
+        self.dataChar = self.service.getCharacteristics(self.dataUUID)[0]
+        self.confChar.write(self.sensorOn)
+    def read(self):
+        return self.dataChar.read()
+    def readSetting(self):
+        return self.confChar.read()
+    def disconnect(self):
+        self.periph.disconnect()
+
+sensorTagMACaddress = "BC:6A:29:AC:48:40"
+
+#Accelerometer sensor ble info of cc2540
+accSvcUUID  = 0xAA10 # accelerometor service uuid
+accDataUUID = 0xAA11 # accelerometor data uuid
+accConfUUID = 0xAA12 # accelerometer configuration uuid#Accelerometer sensor ble info of cc2540
+
+#Ir temperature sensor
+irTempSvcUUID  = 0xAA00 # ir temp sensor service uuid
+irTempDataUUID = 0xAA01 # ir temp sensor data uuid
+irTempConfUUID = 0xAA02 # ir temp sensor configuration uuid
+
+# connect sensorTag
+p = Peripheral(sensorTagMACaddress)
+
+# instantiation of accelerometer object
+accel = sensorBase(p,accSvcUUID,accConfUUID,accDataUUID)
+# instantiation of ir temp sensor object
+irTemp = sensorBase(p,irTempSvcUUID,irTempConfUUID,irTempDataUUID)
+# enable acceleromter
+accel.enable()
+# enable ir temperature sensor
+irTemp.enable()
+# wait until sensor is ready
+time.sleep(2.0)
+# read 3 signed bytes data
+rawAccel=struct.unpack('bbb',accel.read())
+
+# read 2 unsigned 16 bits data
+(objT, ambT) = struct.unpack('HH', irTemp.read())
+ambienTempInDegree = ambT/128.0;
+print 'raw-accel:{0:s}'.format(rawAccel)
+print 'temperature[deg]:{0:2.1f}'.format(ambienTempInDegree)
+#disconnect
+accel.disconnect()
+irTemp.disconnect()
+
+```
+
+##### [multi service notification class example](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/sensorClassNotificationExample.py)
+Temperature, accelerometer, simple key, and test services are implemented using sensorBase class. SensorBase class takes 3 inputs; peripheral, service UUID, data UUID, configuration UUID, and sensor-on data. Sensors of TI Sensortag have different ways of turning it on.
+```Python
+from bluepy.btle import UUID, Peripheral, DefaultDelegate
+import time
+import struct
+
+# sensor notification handle of TI cc2540 sensorTag
+sensors = {'accel':{'name': 'accelerometer','handle' : 48}, \
+            'temp' :{'name': 'IR temperature','handle' : 37}, \
+            'key' :{'name': 'simple key','handle' : 107}
+           }
+
+# encoding TI uuid
+def _TI_UUID(val):
+    return UUID("%08X-0451-4000-b000-000000000000" % (0xF0000000+val))
+
+# notification callback
+class mDelegate(DefaultDelegate):
+    def __init__(self):
+        DefaultDelegate.__init__(self)
+        # ... initialise here
+    def handleNotification(self, cHandle, data):
+    	# check cHandle and process 'data'
+        if cHandle == sensors['temp']['handle']:
+            # read 2 unsigned 16 bits data
+            (objT, ambT) = struct.unpack('HH', data)
+            ambienTempInDegree = ambT/128.0
+            print sensors['temp']['name'] + ':' + '{0:2.1f}'.format(ambienTempInDegree)
+        elif cHandle == sensors['accel']['handle']:
+            accRawData = struct.unpack('bbb',data)
+            print sensors['accel']['name'] + ':' + '{0:s}'.format(accRawData)
+        elif cHandle == sensors['key']['handle']:
+                keyData = struct.unpack('B',data)
+                print sensors['key']['name'] + ':' + '{0:d}'.format(keyData[0])
+        else:
+            print (cHandle)
+
+class sensorBase:
+    #sensor and notification on-off
+    #sensorOn  = struct.pack("B", 0x01)
+    sensorOff = struct.pack("B", 0x00)
+    notificationOn = struct.pack('<bb', 0x01, 0x00)
+    notificationOff = struct.pack('<bb', 0x00, 0x00)
+
+    # intialize
+    def __init__(self,periph,svcUUID,dataUUID,confUUID,sensorOn):
+        self.periph = periph
+        self.svcUUID = _TI_UUID(svcUUID)
+        self.confUUID = _TI_UUID(confUUID)
+        self.dataUUID = _TI_UUID(dataUUID)
+        self.sensorOn = sensorOn
+        if (svcUUID == 0xFFE0):
+            self.service = self.periph.getServiceByUUID(svcUUID)
+        else:
+            self.service = self.periph.getServiceByUUID(self.svcUUID)
+        self.confChar = None
+        self.dataChar = None
+        self.notifyDescriptor = None
+
+    def enableSensor(self):
+        self.confChar = self.service.getCharacteristics(self.confUUID)[0]
+        self.confChar.write(self.sensorOn)
+
+    def enableNotification(self):
+        self.notifyDescriptor = self.service.getDescriptors(forUUID=0x2902)[0]
+        self.notifyDescriptor.write(self.notificationOn)
+
+    def readData(self):
+        self.dataChar = self.service.getCharacteristics(self.dataUUID)[0]
+        return self.dataChar.read()
+
+    def readConfiguration(self):
+        return self.confChar.read()
+
+    def writeData(self,data):
+        self.dataChar = self.service.getCharacteristics(self.dataUUID)[0]
+        self.dataChar.write(data)
+
+    def writeConfiguration(self,data):
+        self.confChar = self.service.getCharacteristics(self.confUUID)[0]
+        self.confChar.write(data)
+
+    def disconnect(self):
+        self.periph.disconnect()
+
+#sensorTag MAC address
+sensorTagMACaddress = "BC:6A:29:AC:48:40"
+
+#Ir temperature sensor
+irTempSvcUUID  = 0xAA00 # ir temp sensor service uuid
+irTempDataUUID = 0xAA01 # ir temp sensor data uuid
+irTempConfUUID = 0xAA02 # ir temp sensor configuration uuid
+irTempSensorOn = struct.pack("B", 0x01)
+
+#Accelerometer sensor ble info osensorOn  = struct.pack("B", 0x01)f cc2540
+accSvcUUID  = 0xAA10 # accelerometor service uuid
+accDataUUID = 0xAA11 # accelerometor data uuid
+accConfUUID = 0xAA12 # accelerometer configuration uuid
+accSensorOn = struct.pack("B", 0x01)
+
+# simple key service for cc2540 sensortag: notification only
+keySvcUUID = 0xFFE0
+keyDataUUID = 0xFFE1
+keyConfUUID = 0x0000
+keySensorOn = 0 # 0 means none
+
+# test service : LED cc2540 sensorTag
+testSvcUUID  = 0xAA60 # accelerometor service uuid
+testDataUUID = 0xAA61 # accelerometor data uuid
+testConfUUID = 0xAA62 # accelerometer configuration uuid
+testSensorOn = 0 # 0 means none
+
+# connect sensorTag
+p = Peripheral(sensorTagMACaddress)
+
+# set notification callback
+p.setDelegate( mDelegate() )
+
+# instantiation of sensor object
+irTemp = sensorBase(p,irTempSvcUUID,irTempDataUUID,irTempConfUUID,irTempSensorOn)
+accel = sensorBase(p,accSvcUUID,accDataUUID,accConfUUID,accSensorOn)
+key = sensorBase(p,keySvcUUID,keyDataUUID,keyConfUUID,keySensorOn)
+test = sensorBase(p,testSvcUUID,testDataUUID,testConfUUID,testSensorOn)
+
+# enable sensor
+irTemp.enableSensor()
+accel.enableSensor()
+
+# wait until sensor is ready
+time.sleep(2)
+
+# read sensor data couple of times for test
+for i in range(1,3):
+  rawAccel=struct.unpack('bbb',accel.readData())
+  print 'rawAcceleration:{0:s}'.format(rawAccel)
+
+# test LEDs
+LED1blink = struct.pack('B',0x81)
+LED2blink = struct.pack('B',0x82)
+LEDoff = struct.pack('B',0x00)
+
+test.writeConfiguration(LED1blink)
+time.sleep(2)
+test.writeConfiguration(LED2blink)
+time.sleep(2)
+test.writeConfiguration(LEDoff)
+
+# enable notation for sensor
+irTemp.enableNotification()
+accel.enableNotification()
+key.enableNotification()
+
+# Main loop --------
+while True:
+    if p.waitForNotifications(1):
+        # handleNotification() was called
+       continue
+
+    print "Waiting..."
+    # Perhaps do something else here
+
 ```

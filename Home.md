@@ -24,7 +24,9 @@ Installation from the source and buil locally
     $ sudo python setup.py install
  ```
 Command-line tools from _BlueZ_ is good for debugging.<br>
-There are instructions for building _BlueZ_ on the Raspberry Pi at [RPi Bluetooth LE](http://www.elinux.org/RPi_Bluetooth_LE).<br>
+There are instructions for building _BlueZ_ on the Raspberry Pi at <br>
+* [RPi Bluetooth LE](http://www.elinux.org/RPi_Bluetooth_LE).<br>
+* [Adafruit tutorial](https://learn.adafruit.com/reverse-engineering-a-bluetooth-low-energy-light-bulb/control-with-bluez) is really good.
 
 ### bluez how-to
 To scan ble devices, **first make sure bluetooth is turned on** <br>

@@ -33,6 +33,9 @@ To scan ble devices, **first make sure bluetooth is turned on** <br>
 Connect with _gatt_ <br>
 `gatttool -I -b MAC-address` <br>
 Mac-address is something like `BC:6A:29:AC:48:40` <br>
+The `primary` command lists the available 'Services', which are groups containing 'Characteristics' - these are data items which can be read or written to the device.<br> 
+So, to read the device name you could use the `char-read-uuid` command, giving it the ID of the Bluetooth Device Name characteristic<br>
+(ex) `char-read-uuid 00002a00-0000-1000-8000-00805f9b34fb` <br>
 Type `exit` to get out of bluez command line mode <br>
 
 ### bluepy mini-tutorial

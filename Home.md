@@ -35,7 +35,7 @@ To scan ble devices, **first make sure bluetooth is turned on** <br>
 Connect with _gatt_ <br>
 `gatttool -I -b MAC-address` <br>
 Mac-address is something like `BC:6A:29:AC:48:40` <br>
-The `primary` command lists the available 'Services', which are groups containing 'Characteristics' - these are data items which can be read or written to the device.<br> 
+The `primary` command lists the available 'Services', which are groups containing 'Characteristics' - these are data items which can be read or written to the device.<br>
 So, to read the device name you could use the `char-read-uuid` command, giving it the ID of the Bluetooth Device Name characteristic<br>
 (ex) `char-read-uuid 00002a00-0000-1000-8000-00805f9b34fb` <br>
 type **`help`** for detailed info. on bluez commands.
@@ -559,3 +559,59 @@ while True:
     # Perhaps do something else here
 
 ```
+
+### Curie nano (arduino 101)
+#### Curie Nano BLE basic
+*arduino sketch* : [CallbackLED.ino](https://github.com/bgloh/Raspberry-pi-playground/blob/master/arduino/CallbackLED/CallbackLED.ino)<br>
+*python code* : [curieBleCallbackLED.py
+](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/curieBleCallbackLED.py)
+
+
+#### Curie IMU BLE
+*arduino sketch* : [sketch_curieBleIMU.ino](https://github.com/bgloh/Raspberry-pi-playground/blob/master/arduino/sketch_curieBleIMU/sketch_curieBleIMU.ino)<br>
+*python code* : [curieBleIMU.py](https://github.com/bgloh/Raspberry-pi-playground/blob/master/bluepy/curieBleIMU.py)
+
+Curie nano  has a built-in imu sensors and bluetooth le module. Python code(curieBleIMU.py) connects to Curie Nano board and reads roll, pitch, and yaw from Curie Nano IMU module. For detailed info. on Curie BLE Arduino library refer to [Arduino Curie BLE Cores](https://github.com/arduino/ArduinoCore-arc32/tree/master/libraries/CurieBLE).
+
+To send roll, pitch, yaw(RPY) over BLE, float type of RPY are 1) converted into `int16` data type and subsequently, 2) converted into array of `unsinged char` data type.
+
+```C
+void RollPitchYawByteStream(float roll, float pitch, float heading, uint8_t* RollPitchYawAngle){
+
+   int16_t roll_int16, pitch_int16, yaw_int16; // roll, pitch, yaw int16 data types
+   uint8_t RollM[2], PitchM[2], YawM[2]; // roll, pitch, and yaw angle arrays
+
+    // roll, pitch, and yaw angles(degrees) multiplied by a factor of 10 and
+    // converted into int16 data type
+    roll_int16  =   (int16_t) ( roll * 10);
+    pitch_int16 =   (int16_t) ( pitch * 10);
+    yaw_int16   =   (int16_t) ( heading * 10);
+
+    // convert int16 into unsigned int8
+    convertInt16toUchar8_v2(roll_int16, RollM);
+    convertInt16toUchar8_v2(pitch_int16, PitchM);
+    convertInt16toUchar8_v2(yaw_int16, YawM);
+
+   // put roll,pitch yaw byte into RollPitchYawAngleArray   
+    RollPitchYawAngle[0] =  RollM[0];       // Roll High Byte
+    RollPitchYawAngle[1] =  RollM[1];       // Roll Low Byte
+    RollPitchYawAngle[2] =  PitchM[0];      // Pitch High Byte
+    RollPitchYawAngle[3] =  PitchM[1];      // Pitch Low Byte
+    RollPitchYawAngle[4] =  YawM[0];        // Yaw High Byte
+    RollPitchYawAngle[5] =  YawM[1];        // Yaw Low Byte
+}
+
+```
+
+To receive data using python module **bluepy**, arrays of unsigned char are converted into int16 with a python command `struct.unpack('>hhh',byteArrayFromCurieNanoBoard)`.
+
+```python
+for i in range(50):
+ rpy=struct.unpack('>hhh',confChar.read())
+ [roll,pitch,yaw]=np.array(rpy)/10
+ time.sleep(0.2)
+ print 'roll:{0:d} pitch:{1:d} yaw:{2:d}'.format(roll,pitch,yaw)
+```
+**Service name** : **EulerMonitor** <br>
+**service UUID**  = '19B1180F-E8F2-537E-4F6C-D104768A1214'<br>
+**configuration UUID** = '19B12A19-E8F2-537E-4F6C-D104768A1214' # Euler configuration char  uuid

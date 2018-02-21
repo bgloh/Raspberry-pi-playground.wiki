@@ -614,4 +614,4 @@ for i in range(50):
 ```
 **Service name** : **EulerMonitor** <br>
 **service UUID**  = '19B1180F-E8F2-537E-4F6C-D104768A1214'<br>
-**configuration UUID** = '19B12A19-E8F2-537E-4F6C-D104768A1214' # Euler configuration char  uuid
+**configuration UUID** = '19B12A19-E8F2-537E-4F6C-D104768A1214'

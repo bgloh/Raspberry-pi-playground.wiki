@@ -1,4 +1,5 @@
 ## BLE with Go Lang
+Below examples are from **github.com/paypal/gatt** repository
 To test ble
 ```
 sudo hciconfig hci0 up
@@ -6,7 +7,7 @@ sudo hcitool lescan
 ```
 <br>
  
-### scan peripherals
+### [scan peripherals](https://github.com/paypal/gatt/blob/master/examples/discoverer.go)
 `go build` and run with : <br> 
 `sudo ./discoverer` <br>
 
@@ -56,7 +57,7 @@ func main() {
 	select {}
 }
 ```
-### Discover services and characteristics 
+### [Discover services and characteristics](https://github.com/paypal/gatt/blob/master/examples/explorer.go) 
 `sudo ./explorer MAC-Address` <br>
  ex: `sudo ./explorer BC:6A:29:AC:48:40` <br>
 

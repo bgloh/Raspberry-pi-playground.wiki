@@ -1,5 +1,5 @@
 ### Configuring Raspberry Pi 3 for I2C
-This contents are based on Adafruit PCA9685 tutorial, on-line link is [adafruit-16-channel-servo-driver-with-raspberry-pi.pdf](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-16-channel-servo-driver-with-raspberry-pi.pdf) and local copy is [here](./img/adafruit-16-channel-servo-driver-with-raspberry-pi). 
+This contents are based on Adafruit PCA9685 tutorial, on-line link is [adafruit-16-channel-servo-driver-with-raspberry-pi.pdf](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-16-channel-servo-driver-with-raspberry-pi.pdf) and local copy is [here](https://github.com/bgloh/Raspberry-pi-playground/blob/master/adafruit-16-channel-servo-driver-with-raspberry-pi.pdf). 
 
 Download
 ```bash
@@ -128,7 +128,8 @@ adjustable from **0 % to 100 %** to allow the LED to be set to a specific bright
 
 ###### Servo motor control
 How a servo-motor works<br>
-![servo-pwm.jpg](./img/servo-pwm.jpg)
+![servo-pwm.jpg](https://github.com/bgloh/Raspberry-pi-playground/blob/master/img/servo-pwm.jpg)
+
 **python code** : [simpletest.py](https://github.com/adafruit/Adafruit_Python_PCA9685/tree/master/examples)
 
 Resolution of servo motor control: `1 ms` is equivalent to `180 degrees` which can be rewritten as `0.05 deg/microsecond`. PWM resolution(`12 bit`) is 1/60/4095 = `4 microsecond`. Hence, **angle resolution** is _0.05 deg/microsecond_ x _4 microsecond_ = `0.2 degrees`.  
@@ -163,4 +164,4 @@ time.sleep(1)
 pwm.set_pwm(0, 0, servo_max)
 time.sleep(1)
 ```
-![image](./img/pca9685 pwm setting schematic.png)(source : [pca9685 datasheet](https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf) )
+![image](https://github.com/bgloh/Raspberry-pi-playground/blob/master/img/pca9685%20pwm%20setting%20schematic.png)(source : [pca9685 datasheet](https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf) )

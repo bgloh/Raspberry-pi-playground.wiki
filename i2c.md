@@ -1,5 +1,5 @@
 ### Configuring Raspberry Pi 3 for I2C
-This contents are based on Adafruit PCA9685 tutorial, on-line link is [adafruit-16-channel-servo-driver-with-raspberry-pi.pdf](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-16-channel-servo-driver-with-raspberry-pi.pdf) and local copy is [here](https://github.com/bgloh/Raspberry-pi-playground/blob/master/adafruit-16-channel-servo-driver-with-raspberry-pi.pdf). 
+This contents are based on Adafruit PCA9685 tutorial, on-line link is [adafruit-16-channel-servo-driver-with-raspberry-pi.pdf](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-16-channel-servo-driver-with-raspberry-pi.pdf) and local copy is [here](https://github.com/bgloh/Raspberry-pi-playground/blob/master/adafruit-16-channel-servo-driver-with-raspberry-pi.pdf).
 
 Download
 ```bash
@@ -13,15 +13,19 @@ i2c-dev
 i2c-bcm2708
 ```
 
-Add the following lines to `/dev/i2c-1`<br>
+Add the following lines to `/boot/config.txt`<br>
 ```bash
+dtparam=i2c_arm=on
 dtparam=i2c1=on
-** addd more setting **
 ```
 
 
 Issue following command to check recognized i2c devices<br>
 `sudo i2cdetect -y 1`
+
+You should see
+
+![i2c_detect.png](https://github.com/bgloh/Raspberry-pi-playground/blob/master/img/i2c_detect.png)
 
 Now you should be able to acces I2C and SMBus devices using Python.
 

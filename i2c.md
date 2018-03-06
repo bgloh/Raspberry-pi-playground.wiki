@@ -7,16 +7,16 @@ sudo apt-get install python-smbus
 sudo apt-get install i2c-tools
 ```
 
-Add the following lines to `/etc/modules`<br>
+Add the following lines to `/etc/modules`. If you enable I2C through `$sudo config-raspi` command on raspberry pi3, you don't need to add these lines.<br>
 ```bash
 i2c-dev
-i2c-bcm2708
+i2c-bcm2708 # it looks like we don't need this.
 ```
 
-Add the following lines to `/boot/config.txt`<br>
+Add the following lines to `/boot/config.txt`. If you enable I2C through `$sudo config-raspi` command on raspberry pi3, you don't need to add these lines.<br>
 ```bash
 dtparam=i2c_arm=on
-dtparam=i2c1=on
+dtparam=i2c1=on # it looks like we don't need this.
 ```
 
 

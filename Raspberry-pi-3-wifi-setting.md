@@ -1,4 +1,8 @@
-
+### Raspberry PI usb connection
+`ssh pi@raspberrypi.local
+`
+<br>
+### Raspberry PI wifi setting
 /etc/wpa_supplicant/wpa_supplicant.conf (NEW SETTING FOR 2019 Raspian)
 ```bash
 
@@ -30,6 +34,7 @@ network={
 ```
 
 Second, edit file /etc/network/interfaces
+
 
 ```bash
 # The loopback network interface

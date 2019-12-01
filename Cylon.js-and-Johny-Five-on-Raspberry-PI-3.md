@@ -55,3 +55,88 @@ board.on("ready", function() {
   led.blink(500);
 });
 ```
+
+#### Run Arduino and Raspberry Pi together
+##### Use `temporal` module for interrupt-like time-critical routine processing !!
+```javascript
+var five = require("johnny-five");
+var Raspi = require("raspi-io").RaspiIO;
+var temporal = require("temporal");
+
+var ports = [
+        { id: "A", port: "/dev/ttyACM0" },
+        { id: "rpi", io: new Raspi() }
+];
+
+var board = new five.Boards(ports).on("ready", function(){
+        A = this[0];
+        rpi = this[1];
+
+var led_arduino = new five.Led({
+        pin : 13,
+        board: A
+});
+
+//
+led_arduino.blink(250);
+
+// Arduino REPL
+this.repl.inject({
+    // Allow limited on/off control access to the
+    // Led instance from the REPL.
+    on: function() {
+      led_arduino.on();
+    },
+    off: function() {
+      led_arduino.off();
+    }
+  });
+
+var led_raspi = new five.Led({
+        pin: 'GPIO21',
+        board: rpi
+});
+
+led_raspi.blink(1000);
+
+this.on("exit", function(){
+        led_arduino.off();
+        led_raspi.off();
+});
+```
+``` javascript
+/*
+** Control Raspi AND Arduino
+** (C) Dan Shaurette; licensed as CC-BY.
+** http://creativecommons.org/licenses/by/4.0/
+** March 17, 2017
+** Using johnny-five.io
+*/
+
+var five = require("johnny-five");
+var Raspi = require("raspi-io");
+var ports = [
+  { id: "mega", port: "/dev/ttyACM0" },
+  { id: "rpi3", io: new Raspi() }
+];
+
+new five.Boards(ports).on("ready", function() {
+  var aled = new five.Led({
+    pin: 13,
+    board: this.byId("mega")
+  });
+
+  var pled = new five.Led({
+    pin: "P1-13",
+    board: this.byId("rpi3")
+  });
+
+  aled.blink();
+  pled.blink();
+
+  this.on("exit", function() {
+    aled.off();
+    pled.off();
+  });
+});
+```

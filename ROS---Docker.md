@@ -52,4 +52,14 @@ rosrun roscpp_tutorials talker
 
 
 ```
+### roslaunch
+```bash
+<launch>
+<node pkg="beginner_tutorials" name="talker" type="talker.py" output="screen">
+</node>
+</launch>
+
+
+```
+
 

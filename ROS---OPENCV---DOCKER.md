@@ -11,6 +11,7 @@ docker run -i -t --rm \
              -v $XAUTH:$XAUTH:rw \
              -v ~/catkin_ws:/catkin_ws \
              -v $XSOCK:$XSOCK \
+             -v /dev/dri/:/dev/dri/    \
              --net host  \
              --ipc host  \
              -e XAUTHORITY=$XAUTH \
@@ -26,6 +27,11 @@ python code
 import cv2                         # import opencv
 img = cv2.imread("images.jpeg")    #  read jpg image
 cv2.imshow('image window',img)     # show image
-cv2.waitKey(1000)                  # wait until 1000 ms
-cv2.destroyAllWindows()           # close windows
+cv2.waitKey(500)                   # wait until 500 ms
+#cv2.destroyAllWindows()            # close windows
+
+# add a line to the image
+cv2.line((0,0), (100,100), (255,255,0), 3)
+cv2.imshow('image window',img)     # show image
+cv2.waitKey(500)                   # wait until 500 ms
 ```

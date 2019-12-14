@@ -1,7 +1,7 @@
 
 #### How to run opencv docker container with GUI
 ```bash
-OCK=/tmp/.X11-unix
+SOCK=/tmp/.X11-unix
 XAUTH=/tmp/.docker.xauth
 
 touch $XAUTH
@@ -31,7 +31,7 @@ cv2.waitKey(500)                   # wait until 500 ms
 #cv2.destroyAllWindows()            # close windows
 
 # add a line to the image
-cv2.line((0,0), (100,100), (255,255,0), 3)
+cv2.line(img,(0,0), (100,100), (255,255,0), 3)
 cv2.imshow('image window',img)     # show image
 cv2.waitKey(500)                   # wait until 500 ms
 ```

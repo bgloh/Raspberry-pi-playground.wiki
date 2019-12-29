@@ -18,7 +18,7 @@ We start the board link here so that multiple functions within the workspace can
 Finally install the npm from within your Node-RED home directory <br>
 
 ```javascript
-cd ~/.node-red
+cd /usr/src/node-red
 npm install johnny-five
 ```
 and then you may access all the richness of Johnny-Five from within functions.

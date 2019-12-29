@@ -5,6 +5,15 @@ $ docker run -it -p 1880:1880            \
                --device=/dev/ttyACM0     \
                --name mynodered nodered/node-red 
 ```
+### node-red with Johny-five
+```bash
+$ docker run -it -p 1880:1880             \
+             --group-add dialout          \
+             --device=/dev/ttyACM0        \ 
+             -v /home/pi/.node-red:/data  \
+             --name mynodered-j5 bgloh/node-red:johny-five 
+
+```
 
 ## Johny Five
 You may also use the popular Johnny-Five library as this adds capabilities like I2C.<br>

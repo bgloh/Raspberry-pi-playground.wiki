@@ -14,7 +14,10 @@ $ docker run -it -p 1880:1880             \
              --name mynodered-j5 bgloh/node-red:johny-five 
 
 ```
+```bash
+$ docker run -it -p 1880:1880 --group-add dialout --device=/dev/ttyACM0 -v /home/pi/.node-red:/data --name mynodered-j5 bgloh/node-red:johny-five 
 
+```
 ## Johny Five
 You may also use the popular Johnny-Five library as this adds capabilities like I2C.<br>
 Another way is to make it available within functions. This can be achieved by editing the globalContextSettings sections of settings.js to be <br>

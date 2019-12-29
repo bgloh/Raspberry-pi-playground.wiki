@@ -1,8 +1,8 @@
 ## How to start a Docker container with Serial Port access previlege
 ```bash
-docker run -it -p 1880:1880            \
-               --group-add dialout     \
-               --device=/dev/ttyACM0   \
+$ docker run -it -p 1880:1880            \
+               --group-add dialout       \
+               --device=/dev/ttyACM0     \
                --name mynodered nodered/node-red 
 ```
 
@@ -20,9 +20,9 @@ We start the board link here so that multiple functions within the workspace can
 
 Finally install the npm from within your Node-RED home directory <br>
 
-```javascript
-cd /usr/src/node-red
-npm install johnny-five
+```bash
+ $ cd /usr/src/node-red
+ $ npm install johnny-five
 ```
 and then you may access all the richness of Johnny-Five from within functions.
 ```javascript

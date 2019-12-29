@@ -42,3 +42,24 @@ It can be imported to the workspace by using ctrl-c (copy) / ctrl-i (import) / c
 ```javascript
 [{"id":"62f58834.9d0a78","type":"inject","name":"","topic":"","payload":"1","payloadType":"string","repeat":"","crontab":"","once":false,"x":226,"y":326,"z":"359a4b52.ca65b4","wires":[["ae84ad08.517b5"]]},{"id":"ae84ad08.517b5","type":"function","name":"1 = start flash, 0 = stop","func":"var five = context.global.jfive;\ncontext.led = context.led || new five.Led(13);\ncontext.switch = context.switch || 0;\ncontext.switch = msg.payload;\nconsole.log(typeof(context.switch));\nif (context.switch == 1) {\n    context.led.blink(500);\n}\nif (context.switch == 0) {\n    context.led.stop().off();\n}\nreturn msg;","outputs":1,"noerr":0,"x":447,"y":349,"z":"359a4b52.ca65b4","wires":[["df638a80.209c78"]]},{"id":"df638a80.209c78","type":"debug","name":"","active":true,"console":"false","complete":"false","x":645,"y":349,"z":"359a4b52.ca65b4","wires":[]},{"id":"d79bc51d.286438","type":"inject","name":"","topic":"","payload":"0","payloadType":"string","repeat":"","crontab":"","once":false,"x":224.4000244140625,"y":364.60003662109375,"z":"359a4b52.ca65b4","wires":[["ae84ad08.517b5"]]}]
 ```
+JohnyFive function node
+```javascript
+var five = context.global.jfive;
+var board = context.global.j5board;
+
+context.led = context.led || new five.Led(13);
+context.switch = context.switch || 0;
+context.switch = msg.payload;
+console.log(typeof(context.switch));
+if (context.switch == 1) {
+    context.led.blink(500);
+}
+if (context.switch == 0) {
+    context.led.stop().off();
+}
+
+board.on("exit", () => {
+    context.led.off();
+  });
+return msg;
+```

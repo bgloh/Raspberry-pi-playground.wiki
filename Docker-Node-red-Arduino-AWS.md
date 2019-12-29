@@ -63,3 +63,6 @@ board.on("exit", () => {
   });
 return msg;
 ```
+
+## Node-red MQTT AWS Thing settting
+[AWS node-red MQTT setting](https://github.com/bgloh/node-red-aws/wiki/node-red-mqtt-settings)

@@ -156,7 +156,7 @@ Set pwm frequency
 pwm.set_pwm_freq(60) # period 16.7ms
 ```
 
-Move servo from `0` to `min angle` and then to `max angle`. When servo min is set to `150`, assuming `60 Hz` PWM frequency, the pulse width is `1000/60x150/4095 = 0.61 ms` and with a sero max set to `600`, the pulse width is `1000/60x600/4095 = 2.44 ms`.
+Move servo from `0` to `min angle` and then to `max angle`. When servo min is set to `150`, assuming `60 Hz` PWM frequency, the pulse width is `1000/60x150/4095 = 0.61 ms` and with a servo max set to `600`, the pulse width is `1000/60x600/4095 = 2.44 ms`.
 
 ```Python
 # Configure min and max servo pulse lengths

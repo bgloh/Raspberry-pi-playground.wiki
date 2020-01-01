@@ -136,7 +136,8 @@ How a servo-motor works<br>
 
 **python code** : [simpletest.py](https://github.com/adafruit/Adafruit_Python_PCA9685/tree/master/examples)
 
-Resolution of servo motor control: `1 ms` is equivalent to `180 degrees` which can be rewritten as `0.05 deg/microsecond`. PWM resolution(`12 bit`) is 1/60/4095 = `4 microsecond`. Hence, **angle resolution** is _0.05 deg/microsecond_ x _4 microsecond_ = `0.2 degrees`.  
+#### Resolution of servo motor control
+`1 ms` is equivalent to `180 degrees` which can be rewritten as `0.05 deg/microsecond`. PWM resolution(`12 bit`) is period/2^12 = 1/60/4096 = `4 microsecond`. Hence, **angle resolution** is _0.05 deg/microsecond_ x _4 microsecond_ = `0.2 degrees`.  
 
 **code explanation** <br>
 Initialize

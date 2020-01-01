@@ -170,3 +170,52 @@ pwm.set_pwm(0, 0, servo_max)
 time.sleep(1)
 ```
 ![image](https://github.com/bgloh/Raspberry-pi-playground/blob/master/img/pca9685%20pwm%20setting%20schematic.png)(source : [pca9685 datasheet](https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf) )
+
+### ESC control
+**ESC Specifics** :
+The role of the ESC is to take a RC PWM control signal (pulse between **1000 and 2000 microseconds**) in, and use that to control the power to the motor so the motor spins with different amounts of power in forward or reverse. Again, **1500 microseconds** typically means **"center"** which for the motor means "dead stop."
+<br>
+For 60 Hz of PWM frequency, a dead center, i.e. zero velocity can be achieved by setting the pwm count of `370`, `pwm.set_pwm(channel, 0, 370)`. The pulse width for the dead center calculation : 370 x 1/60/4096 = 1505 microseconds. <br>
+
+#### python code for forward and backward motion of esc
+```python
+# Basic motor test of Donkey Car
+ 
+import time
+import Adafruit_PCA9685
+# instantiation 
+pwm=Adafruit_PCA9685.PCA9685()
+ 
+# set pwm frequency to 60 Hz
+pwm.set_pwm_freq(60)
+ 
+neutralPostion = 370  # 1500 microseconds of pulse width for 60 Hz pwm
+ch = 12 # esc channel on pca
+ 
+def initialize():
+    #set neutral position
+    pwm.set_pwm(ch,0,neutralPostion)
+ 
+# forward motion
+def f():
+    pwm.set_pwm(ch,0,neutralPostion + 25)
+    time.sleep(1)
+    stop()
+ 
+# backward motion
+def b():
+    pwm.set_pwm(ch,0,neutralPostion - 25)
+    time.sleep(0.01)
+    pwm.set_pwm(ch,0,neutralPostion)
+    time.sleep(0.01)
+    pwm.set_pwm(ch,0,neutralPostion - 25)
+    time.sleep(1)
+    stop()
+
+# stop  
+def stop():
+    pwm.set_pwm(ch,0,neutralPostion)
+```
+ 
+
+

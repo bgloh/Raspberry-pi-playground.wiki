@@ -13,7 +13,6 @@ country=US
 network={
         ssid="netWeeN"
         psk="car391133"
-        key_mgmt=WPA-PSK
 }
 ```
 

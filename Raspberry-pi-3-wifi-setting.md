@@ -15,6 +15,10 @@ network={
         psk="car391133"
 }
 ```
+/etc/network/interfaces
+```bash
+source-directory /etc/network/interfaces.d
+```
 
 ### Multi wifi settings
 First, edit file /etc/wpa_supplicant/wpa_supplicant.conf
